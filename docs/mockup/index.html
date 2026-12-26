@@ -20,7 +20,7 @@ html,body{margin:0;background:#07070f;color:var(--text);font-family:'Barlow Cond
 body{overflow:auto}
 input,textarea,select,button{font-family:inherit}
 #stage{position:relative;margin:0 auto}
-#frame{position:absolute;left:0;top:0;width:1300px;height:720px;transform-origin:0 0;display:flex;border-radius:6px;overflow:visible;box-shadow:0 24px 70px #000d,0 0 0 1px #000}
+#frame{position:absolute;left:0;top:0;width:1300px;height:696px;transform-origin:0 0;display:flex;border-radius:6px;overflow:visible;box-shadow:0 24px 70px #000d,0 0 0 1px #000}
 .cheek{width:30px;flex:none;background-size:100% 100%;cursor:zoom-out;position:relative}
 .cheek.l{border-radius:6px 0 0 6px}.cheek.r{border-radius:0 6px 6px 0}
 #ui{flex:1;background:var(--page);display:flex;flex-direction:column;min-width:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
@@ -121,8 +121,22 @@ footer{height:24px;flex:none;display:flex;align-items:center;justify-content:spa
   <div class="cheek l" data-tip="Wood cheek. Double click to reset the window to 100%."></div>
   <div id="ui">
    <header>
-    <div class="brand"><svg width="36" height="32" viewBox="0 0 40 36" aria-label="cat head"><path d="M6 33C2 27 3 18 5 13L3 2l10 6c4-1 10-1 14 0l10-6-2 11c2 5 3 14-1 20-8 4-20 4-28 0Z" fill="#FF1383"/><path d="M6 6l5 3-4 3z M34 6l-5 3 4 3z" fill="#FF7BB1"/><ellipse cx="14" cy="20" rx="3" ry="3.6" fill="#141433"/><ellipse cx="26" cy="20" rx="3" ry="3.6" fill="#141433"/><circle cx="15" cy="19" r="1" fill="#fff"/><circle cx="27" cy="19" r="1" fill="#fff"/><path d="M18 25h4l-2 2z" fill="#141433"/><path d="M20 27q-3 3-6 1M20 27q3 3 6 1" stroke="#141433" stroke-width="1.2" fill="none"/></svg>
-     <div class="bt"><div class="bn">Softer Paws</div><div class="bs">Studio 87 · resonance suppressor</div></div></div>
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" aria-label="cat head" viewBox="0 0 120 120"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0f3a"/><stop offset="1" stop-color="#150a22"/></linearGradient></defs><rect x="2" y="2" width="116" height="116" rx="27" fill="url(#bg)" stroke="#FF7BB1" stroke-width="2.5"/><g transform="translate(60 14) scale(0.18)"><defs>
+<linearGradient id="ch-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3040"/><stop offset=".55" stop-color="#11131a"/><stop offset="1" stop-color="#07080b"/></linearGradient>
+<radialGradient id="ch-g1" gradientUnits="userSpaceOnUse" cx="-190" cy="30" r="270"><stop offset="0" stop-color="#FF7BB1" stop-opacity=".95"/><stop offset=".45" stop-color="#FF7BB1" stop-opacity=".38"/><stop offset="1" stop-color="#FF7BB1" stop-opacity="0"/></radialGradient>
+<radialGradient id="ch-g2" gradientUnits="userSpaceOnUse" cx="195" cy="40" r="270"><stop offset="0" stop-color="#FBBDD0" stop-opacity=".95"/><stop offset=".45" stop-color="#FBBDD0" stop-opacity=".36"/><stop offset="1" stop-color="#FBBDD0" stop-opacity="0"/></radialGradient>
+<radialGradient id="ch-g3" gradientUnits="userSpaceOnUse" cx="20" cy="410" r="230"><stop offset="0" stop-color="#CD92FE" stop-opacity=".95"/><stop offset=".5" stop-color="#CD92FE" stop-opacity=".42"/><stop offset="1" stop-color="#CD92FE" stop-opacity="0"/></radialGradient>
+<linearGradient id="ch-rim" gradientUnits="userSpaceOnUse" x1="-210" y1="0" x2="180" y2="395"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#FF7BB1"/><stop offset=".62" stop-color="#FBBDD0"/><stop offset="1" stop-color="#CD92FE"/></linearGradient>
+<linearGradient id="ch-shine" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="180"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity=".03"/></linearGradient>
+<linearGradient id="ch-eye" gradientUnits="userSpaceOnUse" x1="0" y1="160" x2="0" y2="250"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#F4EFE6"/></linearGradient></defs>
+<path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="url(#ch-body)"/>
+<path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="url(#ch-g1)"/>
+<path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="url(#ch-g2)"/>
+<path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="url(#ch-g3)"/>
+<path d="M-192 30 L-82 93 Q0 60 82 93 L192 30 L191 128 C120 205 -120 205 -191 128 Z" fill="url(#ch-shine)"/>
+<path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="none" stroke="url(#ch-rim)" stroke-width="13" stroke-linejoin="round"/>
+<path d="M153 164 C105 153 50 193 33 243 C88 255 144 223 153 164 Z" fill="url(#ch-eye)"/><path d="M-153 164 C-105 153 -50 193 -33 243 C-88 255 -144 223 -153 164 Z" fill="url(#ch-eye)"/></g><path d="M12.0 91.0 L12.9 93.9 L13.7 96.6 L14.6 99.3 L15.4 101.9 L16.3 104.4 L17.1 106.8 L18.0 109.1 L18.9 111.4 L19.7 108.7 L20.6 106.2 L21.4 103.8 L22.3 101.4 L23.1 99.1 L24.0 96.9 L24.9 94.8 L25.7 92.7 L26.6 94.9 L27.4 96.9 L28.3 98.9 L29.1 100.8 L30.0 102.6 L30.9 104.4 L31.7 106.1 L32.6 107.7 L33.4 105.8 L34.3 104.0 L35.1 102.4 L36.0 100.8 L36.9 99.3 L37.7 98.0 L38.6 96.7 L39.4 95.5 L40.3 97.2 L41.1 98.8 L42.0 100.3 L42.9 101.8 L43.7 103.1 L44.6 104.5 L45.4 105.7 L46.3 106.9 L47.1 105.9 L48.0 105.0 L48.9 104.2 L49.7 103.4 L50.6 102.8 L51.4 102.2 L52.3 101.7 L53.1 101.3 L54.0 102.4 L54.9 103.3 L55.7 104.2 L56.6 105.0 L57.4 105.7 L58.3 106.2 L59.1 106.7 L60.0 107.1 L60.9 106.6 L61.7 106.1 L62.6 105.8 L63.4 105.4 L64.3 105.2 L65.1 105.0 L66.0 104.8 L66.9 104.7 L67.7 104.8 L68.6 104.7 L69.4 104.4 L70.3 104.1 L71.1 103.8 L72.0 103.5 L72.9 103.2 L73.7 102.9 L74.6 102.6 L75.4 102.2 L76.3 101.9 L77.1 101.6 L78.0 101.2 L78.9 100.9 L79.7 100.6 L80.6 100.3 L81.4 100.0 L82.3 99.7 L83.1 99.4 L84.0 99.2 L84.9 98.9 L85.7 98.7 L86.6 98.6 L87.4 98.4 L88.3 98.3 L89.1 98.2 L90.0 98.1 L90.9 98.0 L91.7 98.0 L92.6 98.0 L93.4 98.0 L94.3 98.1 L95.1 98.2 L96.0 98.3 L96.9 98.4 L97.7 98.6 L98.6 98.8 L99.4 99.0 L100.3 99.3 L101.1 99.5 L102.0 99.8 L102.9 100.1 L103.7 100.4 L104.6 100.7 L105.4 101.0 L106.3 101.3 L107.1 101.7 L108.0 102.0" fill="none" stroke="#FF7BB1" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div class="bt"><div class="bn">Softer Paws <span style="font:500 10px 'JetBrains Mono',monospace;color:var(--lav)">v0.1.1</span></div><div class="bs">Studio 87 · resonance suppressor</div></div></div>
     <div class="pbar">
      <button class="btn" id="pprev" data-tip="Previous preset">&#9664;</button>
      <select class="sel" id="pname" data-tip="Presets: factory sounds first, then your own."></select>
@@ -189,7 +203,6 @@ footer{height:24px;flex:none;display:flex;align-items:center;justify-content:spa
     </div>
     <div id="meters" class="card"><canvas id="mcv"></canvas></div>
    </main>
-   <footer><span>Studio 87 · Softer Paws v2.5 design mockup</span><span id="size">1300 × 720 · 100%</span></footer>
   </div>
   <div class="cheek r" data-tip="Wood cheek. Double click to reset the window to 100%."></div>
  </div>
@@ -759,10 +772,10 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
  if(k===' '){e.preventDefault();togglePlay();}else if(k==='d')tgl('delta');else if(k==='a')tgl('autoGain');else if(k==='b')tgl('bypass');else if(k==='f')tgl('freeze');else if(k==='1'||k==='2'||k==='3'){S.view=+k-1;saveS();toggles();}else if(k==='escape')closeDlg();});
 
 /* ---------- window size ---------- */
-const DW=1300,DH=720;let base=1;
+const DW=1300,DH=696;let base=1;
 function fit(){const rig=$('#rig').offsetHeight;base=Math.min(1,(innerWidth-16)/DW,Math.max(0.3,(innerHeight-rig-16)/DH));}
 function applyScale(){$('#frame').style.transform=`scale(${scale})`;const st=$('#stage');st.style.width=DW*scale+'px';st.style.height=DH*scale+'px';st.style.marginTop='8px';st.style.marginBottom=$('#rig').offsetHeight+16+'px';
- $('#size').textContent=`${Math.round(DW*scale)} × ${Math.round(DH*scale)} · ${Math.round(scale/base*100)}%`;sizeCanvas();for(const id in knobs)drawKnob(id);}
+ if($('#size'))$('#size').textContent=`${Math.round(DW*scale)} × ${Math.round(DH*scale)} · ${Math.round(scale/base*100)}%`;sizeCanvas();for(const id in knobs)drawKnob(id);}
 for(const hd of $$('.hd'))hd.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();hd.setPointerCapture(e.pointerId);const dir=hd.dataset.h,sx=e.clientX,sy=e.clientY,s0=scale;
  const mv=ev=>{const dx=(ev.clientX-sx)*(dir.includes('w')?-1:dir.includes('e')?1:0),dy=(ev.clientY-sy)*(dir.includes('n')?-1:dir.includes('s')?1:0);
   const ds=Math.abs(dx/DW)>Math.abs(dy/DH)?dx/DW:dy/DH;scale=Math.max(base*0.5,Math.min(base*2.5,s0+ds));applyScale();};

@@ -49,4 +49,4 @@ Set Key input to External and send another track to the plugin's key input in yo
 
 # Presets
 
-Factory presets are starting points. Save makes your own copy. Your presets are small files in the folder Studio 87/Softer Paws/presets of your settings folder. The version number is at the bottom left of the window.
+Factory presets are starting points. Save makes your own copy. Your presets are small files in the folder Studio 87/Softer Paws/presets of your settings folder. The version number is at the top, next to the name.

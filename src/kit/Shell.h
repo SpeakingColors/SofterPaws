@@ -8,7 +8,8 @@ namespace kit
 {
 struct Product
 {
-    String name, repo, version, about; juce::StringArray guide; int w = 980, h = 600; float base = 1.2f; int cheek = 24, headH = 44, foot = 0; bool soft = false; String sub; juce::uint32 caption = 0; const char* logoSvg = nullptr;
+    String name, repo, version, about; juce::StringArray guide; int w = 980, h = 600; float base = 1.2f; int cheek = 24, headH = 44; bool soft = false; String sub; int barX = 292; int pinkFrom = 0;      // the name from this letter on is drawn in pink
+    juce::uint32 caption = 0; const char* logoSvg = nullptr;
     struct Choice { String title, key; juce::StringArray names; int def = 0; }; bool wide = false; std::vector<juce::Colour> gradient; std::vector<Choice> choices;      // extra rows in Settings
 };
 class Shell : public juce::Component
@@ -20,7 +21,7 @@ public:
         juce::PropertiesFile::Options o; o.applicationName = "settings"; o.filenameSuffix = "xml"; file = std::make_unique<juce::PropertiesFile>(Presets::root(prod.name).getChildFile("settings.xml"), o);
         cheek = prod.cheek; headH = prod.headH; ui.soft = prod.soft; ui.caption = prod.caption; ui.look = juce::jlimit(0, 2, file->getIntValue("look", 1)); ui.tips = file->getBoolValue("bubbles", true); ui.power = file->getBoolValue("power", false); laf.refresh(); setLookAndFeel(&laf); bubbles.setLookAndFeel(&laf);
         if (auto x = juce::parseXML(String::fromUTF8(prod.logoSvg))) logo = juce::Drawable::createFromSVG(*x);
-        for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+        for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
         prev.onClick = [this] { presets.step(-1); }; next.onClick = [this] { presets.step(1); }; name.onClick = [this] { openList(); }; save.onClick = [this] { saveDialog(); }; more.onClick = [this] { moreMenu(); }; ren.onClick = [this] { renameDialog(); }; del.onClick = [this] { deleteDialog(); }; exp.onClick = [this] { exportDialog(); }; imp.onClick = [this] { importDialog(); }; guide.onClick = [this] { guideDialog(); }; settings.onClick = [this] { settingsDialog(); }; about.onClick = [this] { aboutDialog(); };
         zoom.onClick = [this] { for (float z : { .75f, 1.f, 1.25f, 1.5f, 2.f }) if (z > scale + .02f) { if (onZoom) onZoom(z); return; } if (onZoom) onZoom(.75f); };
         setSize(prod.w, prod.h); layoutHeader();
@@ -29,7 +30,7 @@ public:
     RI content() const { return { cheek + 8, headH + 6, getWidth() - 2 * cheek - 16, getHeight() - headH - 14 }; }
     int setting(const String& k, int def) const { return file->getIntValue(k, def); }
     void set(const String& k, const juce::var& v) { file->setValue(k, v); file->saveIfNeeded(); }
-    void setScale(float s) { scale = s; const auto t = (prod.soft ? String(juce::roundToInt((float) prod.w * prod.base * s)) + String::fromUTF8(" \xc3\x97 ") + String(juce::roundToInt((float) prod.h * prod.base * s)) + String::fromUTF8(" \xc2\xb7 ") : String()) + String(juce::roundToInt(s * 100)) + "%"; if (zoom.text != t) { zoom.text = t; zoom.repaint(); } }
+    void setScale(float s) { scale = s; const auto t = String(juce::roundToInt(s * 100)) + "%"; if (zoom.text != t) { zoom.text = t; zoom.repaint(); } }
     void refreshName() { const int i = presets.index(); const bool mod = i >= 0 && presets.modified(); const auto t = (i >= 0 ? presets.current() : String("Custom")) + (mod ? " *" : ""); if (t != name.text) { name.text = t; name.repaint(); } }
     std::function<void(float)> onZoom; std::function<void()> onSettings;
     Ui ui; Product prod; Presets& presets;
@@ -39,10 +40,10 @@ public:
         const auto& L = ui.L(); g.fillAll(L.pg); g.setColour(L.pn); g.fillRect(cheek, 0, getWidth() - 2 * cheek, headH); g.setColour(L.ln); g.fillRect(cheek, headH - 1, getWidth() - 2 * cheek, 1); catui::drawWoodCheeks(g, getLocalBounds(), cheek);
         if (prod.soft)
         {
-            g.setGradientFill({ juce::Colours::white.withAlpha(.05f), 0, 0, juce::Colours::transparentWhite, 0, (float) headH, false }); g.fillRect(cheek, 0, getWidth() - 2 * cheek, headH); g.setColour(L.pn); g.fillRect(cheek, getHeight() - prod.foot, getWidth() - 2 * cheek, prod.foot); g.setColour(juce::Colours::black.withAlpha(.45f)); g.fillRect(cheek, headH - 1, getWidth() - 2 * cheek, 1); g.fillRect(cheek, getHeight() - prod.foot, getWidth() - 2 * cheek, 1);
+            g.setGradientFill({ juce::Colours::white.withAlpha(.05f), 0, 0, juce::Colours::transparentWhite, 0, (float) headH, false }); g.fillRect(cheek, 0, getWidth() - 2 * cheek, headH); g.setColour(juce::Colours::black.withAlpha(.45f)); g.fillRect(cheek, headH - 1, getWidth() - 2 * cheek, 1); const float up = (float) headH * .5f - 28;
             for (auto& r : { bar1, bar2 }) { g.setColour(juce::Colours::black.withAlpha(.28f)); g.fillRoundedRectangle(r.toFloat(), 10); g.setColour(L.ln); g.drawRoundedRectangle(r.toFloat().reduced(.5f), 10, 1); } g.fillRect(sep1); g.fillRect(sep2);
-            if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
-            g.setFont(fMono(11.5f)); g.drawText(String::fromUTF8("Studio 87 \xc2\xb7 ") + prod.name + " " + prod.version, cheek + 14, getHeight() - prod.foot, 400, prod.foot, juce::Justification::centredLeft, false); return;
+            if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+            g.setColour(L.ttl); g.setFont(nf); g.drawText(a, cheek + 60, ny, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.rem); g.drawText(b, cheek + 60 + wa, ny, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fMono(10)); g.drawText("v" + prod.version, cheek + 60 + wa + wb + 7, ny + 4, 60, 24, juce::Justification::centredLeft, false); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, ny + 28, 200, 16, juce::Justification::centredLeft, false); return;
         }
         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
         g.setFont(fBold(20, .06f)); g.drawText(prod.name.toUpperCase(), cheek + 51, 4, 180, 23, juce::Justification::centredLeft, false);
@@ -58,8 +59,8 @@ private:
     {
         if (prod.soft)
         {
-            int x = 296; const int y = 14; auto put = [&](Btn& b, int w) { b.setBounds(x, y, w, 28); x += w + 2; }; put(prev, 38); put(name, 200); put(next, 38); sep1 = { x + 3, y + 4, 1, 20 }; x += 9; put(save, 49); put(ren, 67); put(del, 57); sep2 = { x + 3, y + 4, 1, 20 }; x += 9; put(exp, 59); put(imp, 59); bar1 = { 292, 10, x + 2 - 292, 36 };
-            const int gw = 54, sw = 68, aw = 55; x = getWidth() - cheek - 14 - 4 - gw - sw - aw - 4; bar2 = { x - 4, 10, gw + sw + aw + 12, 36 }; put(guide, gw); put(settings, sw); put(about, aw); zoom.setBounds(getWidth() - cheek - 14 - 140, getHeight() - prod.foot + 1, 140, prod.foot - 2); return;
+            int x = prod.barX + 4; const int y = headH / 2 - 14; auto put = [&](Btn& b, int w) { b.setBounds(x, y, w, 28); x += w + 2; }; put(prev, 38); put(name, prod.wide ? 200 : 176); put(next, 38); sep1 = { x + 3, y + 4, 1, 20 }; x += 9; put(save, 49); if (prod.wide) { put(ren, 67); put(del, 57); sep2 = { x + 3, y + 4, 1, 20 }; x += 9; put(exp, 59); put(imp, 59); } else put(more, 52); bar1 = { prod.barX, y - 4, x + 2 - prod.barX, 36 };
+            const int gw = 54, sw = 68, aw = 55, zw = 50; x = getWidth() - cheek - 10 - 4 - gw - sw - aw - zw - 6; bar2 = { x - 4, y - 4, gw + sw + aw + zw + 14, 36 }; put(guide, gw); put(settings, sw); put(about, aw); put(zoom, zw); return;
         }
         const int h = 24, y = 10; const int nameW = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); int x = cheek + 51 + juce::jmax(nameW, 112) + 14; prev.setBounds(x, y, 22, h); x += 25; name.setBounds(x, y, 178, h); x += 181; next.setBounds(x, y, 22, h); x += 25; save.setBounds(x, y, save.fit(), h); x += save.getWidth() + 3; if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) { b->setBounds(x, y, b->fit(7), h); x += b->getWidth() + 3; } else more.setBounds(x, y, more.fit(), h);
         int r = getWidth() - cheek - 8; for (auto* b : { &zoom, &about, &settings, &guide }) { const int w = b == &zoom ? 48 : b->fit(); r -= w; b->setBounds(r, y, w, h); r -= 4; }
