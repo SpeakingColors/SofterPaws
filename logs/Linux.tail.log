@@ -19,51 +19,51 @@ In file included from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-s
 /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:10:88: note:   by ‘virtual void PawProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
    10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
       |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
 In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4,
                  from /home/runner/work/SofterPaws/SofterPaws/src/Editor.h:2,
                  from /home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:2:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |         ^~~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |                                                                                                                ^~
-In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |         ^~~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
-      |                                                                                                                ^~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |             ^~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
-      |                                                                                                                       ^~~~~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
-   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |         ^~
-/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
-   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
-      |                                                                                                          ^~~~~
-In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
 /home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
 /home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
    24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
@@ -95,13 +95,6 @@ In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
 /home/runner/work/SofterPaws/SofterPaws/src/Views.cpp:51:124: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    51 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { if (feed.view != 0 || w.deltaY == 0) return; const int i = hit(e.position); if (i < 0) return; if (onSelect) onSelect(i); auto& a = q(par::nid(i, "q")); a.beginChangeGesture(); put(par::nid(i, "q"), juce::jlimit(.2f, 8.f, (float) node(i).q * (w.deltaY > 0 ? 1.1f : 1 / 1.1f))); a.endChangeGesture(); }
       |                                                                                                                   ~~~~~~~~~^~~~
-/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp: In constructor ‘PawProcessor::PawProcessor()’:
-/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
-   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
-      |     ^~~
-/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
-   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
-      |                                                                                 ^~~
 /home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp: In member function ‘void PawBody::put(const juce::String&, float)’:
 /home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:37:119: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
    37 | void PawBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
@@ -127,6 +120,13 @@ In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
 /home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:80:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
    80 |     for (int i = 0; i < 3; ++i) tog(views[i], feed.view == i); tog(tIn, disp->showIn); tog(tOut, disp->showOut); tog(tPk, disp->showPeaks); tog(tFrz, on("freeze")); tog(autoB, on("autoGain")); tog(deltaB, on("delta")); tog(bypB, on("bypass")); tog(listenB, on("keyListen"));
       |                                                                ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp: In constructor ‘PawProcessor::PawProcessor()’:
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
+      |     ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
+      |                                                                                 ^~~
 [ 42%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
 [ 43%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
 [ 45%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
@@ -161,24 +161,24 @@ In file included from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-s
 [ 70%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
 [ 71%] Linking CXX static library "SofterPaws_artefacts/Release/libSofter Paws_SharedCode.a"
 [ 71%] Built target SofterPaws
-[ 73%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
-[ 76%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 76%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
-[ 77%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 73%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 74%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 76%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 77%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
 <command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
 <command-line>: note: this is the location of the previous definition
-[ 81%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
-[ 81%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
-[ 85%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 78%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
 [ 85%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
-[ 85%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 88%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
-[ 88%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 91%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 91%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
-[ 92%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
-[ 94%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 87%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 88%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 90%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 91%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 92%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 94%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
 [ 95%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
 In file included from /home/runner/work/SofterPaws/SofterPaws/src/Params.h:4,
                  from /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:3,
@@ -396,5 +396,5 @@ ok:   a change shows as changed
 ok:   own preset saved
 ok:   a saved project comes back the same
 ok:   import takes good text and refuses bad
-info: one full picture takes 17.0107 ms
+info: one full picture takes 20.2156 ms
 all passed
