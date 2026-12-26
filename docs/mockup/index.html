@@ -70,10 +70,10 @@ main{flex:1;display:flex;gap:8px;padding:8px;min-height:0}
 .kn.mini{flex-direction:row;width:auto;gap:6px}
 .kn.mini .kv{margin:0;min-width:64px;font-size:13px;padding:4px 6px}
 .sepv{width:1px;align-self:stretch;background:var(--line);margin:14px 4px}
-#side{width:208px;flex:none;display:flex;flex-direction:column;gap:6px}
+#side{width:208px;flex:none;display:flex;flex-direction:column;gap:4px}
 #side.closed{width:34px}
 #side.closed .sec{display:none}
-#sidebtn{height:28px;flex:none}
+#sidebtn{height:24px;flex:none}
 .sec{padding:6px 8px;flex:none}
 .sec h4{margin:0 0 4px;font-size:14px;color:var(--title);display:flex;justify-content:space-between;align-items:baseline}
 .sec h4 small{font:500 11px 'JetBrains Mono',monospace;color:var(--yel)}
@@ -144,7 +144,7 @@ footer{height:24px;flex:none;display:flex;align-items:center;justify-content:spa
     <div id="left">
      <div id="disp">
       <canvas id="cv"></canvas>
-      <div id="tabs"><button class="tab on" data-view="0" data-tip="Spectrum: input (mint), output (sky), cuts (pink), your sensitivity curve (amber) and the de-ess band (lilac).">Spectrum</button><button class="tab" data-view="1" data-tip="Waterfall: the last 1.5 seconds of cuts in 3D, newest in front.">Waterfall</button><button class="tab" data-view="2" data-tip="Heat: time runs down, frequency across. Bright spots are where Softer Paws works hardest.">Heat</button></div>
+      <div id="tabs"><button class="tab on" data-view="0" data-tip="Spectrum: input (mint), output (sky), cuts (pink), your sensitivity curve (amber) and the de-ess band (lilac).">Spectrum</button><button class="tab" data-view="1" data-tip="Waterfall: the last two seconds of cuts in 3D, newest in front.">Waterfall</button><button class="tab" data-view="2" data-tip="Heat: time runs down, frequency across. Bright spots are where Softer Paws works hardest.">Heat</button></div>
       <div id="tabs2"><button class="tab" id="tin" data-tip="Show the input spectrum.">In</button><button class="tab" id="tout" data-tip="Show the output spectrum.">Out</button><button class="tab" id="tpk" data-tip="Label the three strongest cuts with note, frequency, cut in dB and width (Q, measured where the cut falls to half).">Peaks</button><button class="tab" id="tfrz" data-tip="Freeze: holds the cut curve as it is now, so you can hear and see one moment. Shortcut F.">Freeze</button></div>
       <div id="hint">Press Play in the preview rig below<br><span style="font-size:15px;color:#6CC9F5">drag the amber nodes to steer where Softer Paws works</span></div>
      </div>
@@ -176,7 +176,7 @@ footer{height:24px;flex:none;display:flex;align-items:center;justify-content:spa
       <div class="kn" data-k="inGain"></div>
       <div class="kn" data-k="outTrim"></div>
       <div class="sepv"></div>
-      <div class="grp"><button class="btn" id="bauto" style="width:100px;white-space:nowrap" data-tip="Auto gain: keeps the processed sound about as loud as the input, up to 6 dB. It keeps every note as loud as it was, so you judge the tone, not the level. Shortcut A.">Auto gain</button><button class="btn" id="bdelta" style="width:100px" data-tip="Delta: hear only what Softer Paws removes. It should sound like the harsh part, not the music. Shortcut D.">Delta</button><button class="btn" id="bbyp" style="width:100px" data-tip="Bypass: compare with the untouched sound at the same latency. Shortcut B.">Bypass</button></div>
+      <div class="grp"><button class="btn" id="bauto" style="width:100px;white-space:nowrap" data-tip="Auto gain: keeps the processed sound about as loud as the input, up to 6 dB. It keeps every note as loud as it was, so you judge the tone, not the level. Rests while Key input is External, so it never fights the ducking. Shortcut A.">Auto gain</button><button class="btn" id="bdelta" style="width:100px" data-tip="Delta: hear only what Softer Paws removes. It should sound like the harsh part, not the music. Shortcut D.">Delta</button><button class="btn" id="bbyp" style="width:100px" data-tip="Bypass: compare with the untouched sound at the same latency. Shortcut B.">Bypass</button></div>
      </div>
     </div>
     <div id="side">
@@ -254,7 +254,9 @@ class CalmEngine{
   if(!this.hwE||this.hwE.length!==K){this.hwE=new Int32Array(K);this.e1=new Float32Array(K);}
   for(let k=0;k<K;k++){const tl=Math.pow(2,-(p.tiltDetail/100)*this.oct[k]*0.4);let h=Math.round(Math.max(k*fe*tl,hz*tl*bpH));if(h<1)h=1;if(h>K>>3)h=K>>3;this.hwE[k]=h;
    let r=Math.round(Math.max(k*fr*tl,1.5*h));if(r<2)r=2;if(r>K>>2)r=K>>2;this.hw[k]=r;}}
+ relearn(){for(const c of this.sn_)for(let k=0;k<c.length;k++)c[k]=Math.min(c[k],6);}/* after a knob move the held cuts follow at once */
  msg(d){
+  if(this.sn_&&(d.t==='nodes'||d.t==='all'||(d.t==='p'&&['depth','detail','maxcut','mode'].includes(d.id))))this.relearn();
   if(d.t==='p'){const old=this.p[d.id];this.p[d.id]=d.v;
    if(d.id==='res'){const n=[512,2048,4096][d.v]||2048;if(n!==this.N)this.alloc(n);}
    else if(d.id==='attack'||d.id==='release'||d.id==='tiltAttack'||d.id==='tiltRelease')this.updT();
@@ -297,7 +299,7 @@ class CalmEngine{
    if(r>mc)r=mc;const c=red[k];red[k]=r>c?r+(c-r)*this.aA[k]:r+(c-r)*this.aR[k];}
   red[0]=0;}
  steady(l){/* keeps the cut still: small movements are averaged over about half a second, only what goes further than the hold width is followed at once (with Attack and Release). Between notes the cut waits instead of letting go, so the next note does not start with a dip. */
-  if(this.p.key===1||this.p.steady<=0){this.st[l].set(this.red[l]);return;}/* ducking from a key must stay fast */const K=this.K,red=this.red[l],st=this.st[l],cn=this.sn_[l],pk=this.pkL[l],ds=this.ds[l],hs=this.H/this.sr,fall=12*hs,D=8*this.p.steady/100,nm=Math.max(1,(0.02+1.48*Math.pow(this.p.steady/100,2))/hs);
+  if(this.p.key===1||this.p.steady<=0||this.p.depth<=0){this.st[l].set(this.red[l]);return;}/* ducking from a key must stay fast */const K=this.K,red=this.red[l],st=this.st[l],cn=this.sn_[l],pk=this.pkL[l],ds=this.ds[l],hs=this.H/this.sr,fall=12*hs,D=8*this.p.steady/100,nm=Math.max(1,(0.02+1.48*Math.pow(this.p.steady/100,2))/hs);
   for(let k=1;k<K;k++){const v=ds[k];pk[k]=v>pk[k]-fall?v:pk[k]-fall;if(v<pk[k]-24||v<-100)continue;/* quiet: wait */
    let o=st[k];const w=Math.max(0.02,Math.pow(10,(v-pk[k])/10));cn[k]=Math.min(nm,cn[k]+w);o+=(red[k]-o)*w/Math.max(w,cn[k]);const d=red[k]-o;if(d>D)o=red[k]-D;else if(d<-D/4)o=red[k]+D/4;st[k]=o;}}
  frame(){
@@ -326,7 +328,7 @@ class CalmEngine{
     const P=(re[k]*re[k]+im[k]*im[k])*this.kwt[k];Ein+=P;Eo+=P*gm*gm;
     const pw=Math.pow(10,d[k]/10);ge+=pw*gr;pe+=pw;if(gr>gmax)gmax=gr;}}
   /* auto gain: keep the loudness of the processed sound equal to the input (energy weighted like the ear: little bass, a bit more presence), follows within about 10 ms */
-  if(p.autoGain&&!byp&&!del){const lv=10*Math.log10(Ein*sc2+1e-30);this.lvPk=Math.max(lv,this.lvPk-12*H/this.sr);if(lv>-75&&lv>this.lvPk-20){const hs=H/this.sr;/* matches the loudness of the input about every 50 ms; the cuts hold still, so this only evens out notes that lose more than others */
+  if(p.autoGain&&!byp&&!del&&p.key!==1){/* with an outside key the ducking is the point, so it is not made up for */const lv=10*Math.log10(Ein*sc2+1e-30);this.lvPk=Math.max(lv,this.lvPk-12*H/this.sr);if(lv>-75&&lv>this.lvPk-20){const hs=H/this.sr;/* matches the loudness of the input about every 50 ms; the cuts hold still, so this only evens out notes that lose more than others */
    const a=1-Math.exp(-hs/0.05);this.eI=(this.eI||0)+(Ein-(this.eI||0))*a;this.eO=(this.eO||0)+(Eo-(this.eO||0))*a;let t=10*Math.log10(this.eI/(this.eO+1e-30));t=t<-3?-3:t>6?6:t;this.mkDb+=(t-this.mkDb)*(1-Math.exp(-hs/0.02));}}
   else{this.mn=0;this.mkDb+=(0-this.mkDb)*(1-this.mkC);}
   const mkL=Math.pow(10,this.mkDb/20);
@@ -354,7 +356,7 @@ class CalmEngine{
   void gin;
   for(let bb=0;bb<this.B;bb++){this.dIn[bb]=this.bandVal(tmpI,bb);this.dOut[bb]=this.bandVal(tmpO,bb);this.dRed[bb]=this.bandVal(tmpR,bb);if(ex)this.dKey[bb]=this.bandVal(this.kd,bb);}}
  process(oL,oR,n){
-  const p=this.p,H=this.H,N=this.N,gi=Math.pow(10,p.inGain/20),go=Math.pow(10,p.outTrim/20),ms=p.stereo===2;
+  const p=this.p,H=this.H,N=this.N,gi=p.bypass?1:Math.pow(10,p.inGain/20),go=p.bypass?1:Math.pow(10,p.outTrim/20),ms=p.stereo===2;
   const sL=this.srcL,sR=this.srcR,len=sL?sL.length:0,kb=this.keyBuf,kl=kb?kb.length:0;
   for(let i=0;i<n;i++){let l=0,r=0,k=0;
    if(this.playing&&len){l=sL[this.pos];r=sR[this.pos];if(kl)k=kb[this.pos%kl];this.pos++;if(this.pos>=len)this.pos=0;}
@@ -364,7 +366,7 @@ class CalmEngine{
    let oa=this.outQ[0][this.fill],ob=this.outQ[1][this.fill];this.fill++;
    if(this.fill>=H){this.frame();this.fill=0;}
    if(ms){l=oa+ob;r=oa-ob;}else{l=oa;r=ob;}
-   if(p.keyListen&&p.key===1){const kk=this.krb[(this.kw-1-N)&16383]*gi;l=kk;r=kk;}/* listen to the key: delayed like the main path */
+   if(p.keyListen&&p.key===1&&!p.bypass){const kk=this.krb[(this.kw-1-N)&16383]*gi;l=kk;r=kk;}/* listen to the key: delayed like the main path */
    l*=go;r*=go;if(!(l===l))l=0;if(!(r===r))r=0;
    oL[i]=l;oR[i]=r;const bl=Math.abs(l),br=Math.abs(r);if(bl>this.pkOut[0])this.pkOut[0]=bl;if(br>this.pkOut[1])this.pkOut[1]=br;}
  }
@@ -398,7 +400,7 @@ const PD={
  dsAmt:{min:0,max:12,def:0,f:v=>v<0.05?'Off':'-'+v.toFixed(1)+' dB',lab:'Amount',tip:'De-ess amount: the most the esses (S, T, SH sounds) are turned down. It only acts when the band above Freq gets as loud as the body of the sound below it, so vowels stay untouched. 0 = off.'},
  keyGain:{min:-24,max:24,def:0,bip:1,f:db,lab:'Gain',tip:'Key gain: makes the key louder or quieter for detection only. A louder key makes Softer Paws duck more. It never changes the key sound you hear.'},
  keyLo:{min:20,max:2000,def:20,log:1,f:v=>v<=20.5?'Off':hz(v),lab:'Low cut',tip:'Key low cut: the key is ignored below this frequency (12 dB per octave). Use it so a kick key does not duck frequencies you want to keep.'},
- keyHi:{min:1000,max:20000,def:20000,log:1,f:v=>v>=19500?'Off':hz(v),lab:'High cut',tip:'Key high cut: the key is ignored above this frequency (12 dB per octave). Use it to let only the low part of a kick duck the bass.'},
+ keyHi:{min:100,max:20000,def:20000,log:1,f:v=>v>=19500?'Off':hz(v),lab:'High cut',tip:'Key high cut: the key is ignored above this frequency (12 dB per octave). Use it to let only the low part of a kick duck the bass.'},
  dsFreq:{min:3000,max:12000,def:5500,log:1,f:hz,lab:'Freq',tip:'De-ess frequency: where the ess band starts. Around 5 to 7 kHz for most voices, lower for deep voices. You can also drag the S handle on the display.'}
 };
 const CH={mode:['Soft','Hard'],stereo:['Linked','Unlinked','Mid/Side'],key:['Internal','External'],res:['Low lat','Normal','Hi res']};
@@ -522,7 +524,7 @@ function buildChoices(){for(const el of $$('[data-c]')){const id=el.dataset.c;el
 const drawChoice=id=>{for(const b of $$(`[data-c="${id}"] button`))b.classList.toggle('on',+b.dataset.i===P[id]);};
 function sideNotes(){const N=[512,2048,4096][P.res],sr=ac?ac.sampleRate:48000;$('#latnote').textContent=`${(N/sr*1000).toFixed(1)} ms`;
  $('#keynote').textContent=P.key?'key: '+$('#ksrc').selectedOptions[0].text:'own input';
- $('#msrow').style.display=P.stereo===2?'':'none';}
+ $('#msrow').style.display=P.stereo===2?'':'none';$('#keyrow').style.display=$('#bklisten').style.display=P.key?'':'none';$('#cuts').style.display=P.key&&P.stereo===2?'none':'';}
 function toggles(){$('#bauto').classList.toggle('goodOn',!!P.autoGain);$('#bklisten').classList.toggle('hotOn',!!P.keyListen);$('#bklisten').style.opacity=P.key?1:0.5;$('#bdelta').classList.toggle('hotOn',!!P.delta);$('#bbyp').classList.toggle('hotOn',!!P.bypass);$('#tfrz').classList.toggle('on',!!P.freeze);
  $('#tin').classList.toggle('on',!!S.showIn);$('#tout').classList.toggle('on',!!S.showOut);$('#tpk').classList.toggle('on',!!S.peaks);
  for(const t of $$('#tabs .tab'))t.classList.toggle('on',+t.dataset.view===S.view);}
@@ -626,6 +628,7 @@ const X=f=>PL+Math.log10(f/20)/3*(W-PL-PR),Xb=b=>PL+b/(B-1)*(W-PL-PR),Fx=x=>20*M
 const Ys=dbv=>PT+(-Math.max(-96,Math.min(0,dbv))/96)*(PB-PT),Yr=r=>PT+Math.min(24,r)/24*(PB-PT)*0.55;
 const YC=()=>(PT+PB)/2,YN=g=>YC()-g/12*(PB-PT)*0.36,GN=y=>-(y-YC())/((PB-PT)*0.36)*12;
 const noteName=f=>{const m=Math.round(12*Math.log2(f/440)+69),n=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][((m%12)+12)%12];return n+(Math.floor(m/12)-1);};
+const rowSec=()=>{const sr=ac?ac.sampleRate:48000,h=eN/4;return Math.ceil(sr/30/h)*h/sr;};/* time between two pictures from the engine */
 let t0=performance.now(),lastDraw=0;
 function draw(now){requestAnimationFrame(draw);if(document.hidden)return;if(S.power&&now-lastDraw<31)return;lastDraw=now;
  const c=cx;c.setTransform(dpr,0,0,dpr,0,0);HS=S.view===0?52:0;PB=Hh-28-HS;const live=now-lastData<400;
@@ -666,6 +669,12 @@ function drawSpectrumView(c,now,breath){
   c.fillStyle=on?'#CD92FE':'#3a2c55';c.strokeStyle='#CD92FE';c.beginPath();c.moveTo(dx,hy-10);c.lineTo(dx+10,hy);c.lineTo(dx,hy+10);c.lineTo(dx-10,hy);c.closePath();c.fill();c.stroke();
   c.fillStyle=on?'#1a1030':'#CD92FE';c.font="700 12px 'JetBrains Mono',monospace";c.textAlign='center';c.fillText('S',dx,hy+4);
   if(on){c.font="600 13px 'Barlow Condensed',sans-serif";c.textAlign='left';c.fillStyle='#E1CBF4';c.fillText(`De-ess ${dsLive>0.1?'-'+dsLive.toFixed(1)+' dB':'ready'}`,dx+14,hy+4);}}
+ /* peak labels */
+ if(S.peaks){const boxes=[];for(const p of findPeaks(3)){const x=Xb(p.b),r=p.r,txt=`${noteName(p.f)} ${hz(p.f)} -${r.toFixed(1)} dB Q ${p.q.toFixed(1)}`;
+   c.font="600 12px 'JetBrains Mono',monospace";const tw=c.measureText(txt).width+14;let lx=Math.max(PL,Math.min(W-PR-tw,x-tw/2)),ly=Yr(r)+14;
+   for(const q of boxes){if(lx<q[0]+q[2]+4&&lx+tw+4>q[0]&&ly<q[1]+25&&ly+25>q[1])ly=q[1]+25;}boxes.push([lx,ly,tw]);
+   c.strokeStyle='rgba(255,19,131,0.55)';c.lineWidth=1;c.beginPath();c.moveTo(x,Yr(r));c.lineTo(x,ly);c.stroke();
+   c.fillStyle='rgba(12,8,34,0.9)';c.strokeStyle='rgba(255,61,154,0.9)';rr(c,lx,ly,tw,21,10);c.fill();c.stroke();c.fillStyle='#FFE5EE';c.textAlign='left';c.fillText(txt,lx+7,ly+15);}}
  /* sensitivity curve and masks */
  const yc=YC();c.strokeStyle='rgba(255,166,0,0.18)';c.setLineDash([2,5]);c.beginPath();c.moveTo(PL,yc);c.lineTo(W-PR,yc);c.stroke();c.setLineDash([]);
  c.beginPath();let first=true;for(let x=PL;x<=W-PR;x+=2){const r=CalmEngine.curve(nodes,Fx(x));const y=YN(Math.max(-12,Math.min(12,r[0])));if(r[1]<0.98){c.fillStyle=`rgba(0,0,8,${(1-r[1])*0.55})`;c.fillRect(x-1,PT,2,PB-PT);}first?c.moveTo(x,y):c.lineTo(x,y);first=false;}
@@ -678,19 +687,13 @@ function drawSpectrumView(c,now,breath){
  if(S.vis){c.globalCompositeOperation='lighter';for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.y+=p.vy;p.b+=p.vx*0.2;p.life-=0.018;if(p.life<=0){parts.splice(i,1);continue;}
   const x=Xb(p.b),y=Yr(sRed[Math.max(0,Math.min(B-1,Math.round(p.b)))])+p.y*1.4,s=1.5+p.r/6;const col=p.h<0.5?'255,19,131':p.h<0.8?'205,146,254':'255,209,0';
   const g=c.createRadialGradient(x,y,0,x,y,s*3);g.addColorStop(0,`rgba(${col},${p.life})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-s*3,y-s*3,s*6,s*6);}c.globalCompositeOperation='source-over';}
- /* peak labels */
- if(S.peaks){const boxes=[];for(const p of findPeaks(3)){const x=Xb(p.b),r=p.r,txt=`${noteName(p.f)} ${hz(p.f)} -${r.toFixed(1)} dB Q ${p.q.toFixed(1)}`;
-   c.font="600 12px 'JetBrains Mono',monospace";const tw=c.measureText(txt).width+14;let lx=Math.max(PL,Math.min(W-PR-tw,x-tw/2)),ly=Yr(r)+14;
-   for(const q of boxes){if(lx<q[0]+q[2]+4&&lx+tw+4>q[0]&&ly<q[1]+25&&ly+25>q[1])ly=q[1]+25;}boxes.push([lx,ly,tw]);
-   c.strokeStyle='rgba(255,19,131,0.55)';c.lineWidth=1;c.beginPath();c.moveTo(x,Yr(r));c.lineTo(x,ly);c.stroke();
-   c.fillStyle='rgba(12,8,34,0.9)';c.strokeStyle='rgba(255,61,154,0.9)';rr(c,lx,ly,tw,21,10);c.fill();c.stroke();c.fillStyle='#FFE5EE';c.textAlign='left';c.fillText(txt,lx+7,ly+15);}}
  /* heat strip */
  const hy=Hh-HS-2;c.drawImage(hc,0,0,hc.width,HS,PL,hy,W-PL-PR,HS);c.strokeStyle='rgba(205,146,254,0.35)';c.strokeRect(PL+0.5,hy+0.5,W-PL-PR-1,HS-1);
- c.font="600 11px 'Barlow Condensed',sans-serif";c.fillStyle=CSSV.lav;c.textAlign='right';c.fillText('now',PL-5,hy+11);c.fillText('1.7 s',PL-5,hy+HS-3);}
+ c.font="600 11px 'Barlow Condensed',sans-serif";c.fillStyle=CSSV.lav;c.textAlign='right';c.fillText('now',PL-5,hy+11);c.fillText((HS*rowSec()).toFixed(1)+' s',PL-5,hy+HS-3);}
 function findPeaks(nmax){const pk=[];for(let b=3;b<B-3;b++){const r=sRed[b];if(r>1.2&&r>=sRed[b-1]&&r>=sRed[b+1]&&r>=sRed[b-2]&&r>=sRed[b+2])pk.push([r,b]);}
  pk.sort((a,b)=>b[0]-a[0]);const out=[];for(const [r,b] of pk){if(out.length>=nmax)break;if(out.some(u=>Math.abs(u.b-b)<14))continue;let lo=b,hi=b;while(lo>0&&sRed[lo]>r/2)lo--;while(hi<B-1&&sRed[hi]>r/2)hi++;
   out.push({b,r,f:fB(b),q:fB(b)/Math.max(1,fB(hi)-fB(lo))});}return out;}
-let lastCuts=0;function updSide(now){if(now-lastCuts<120)return;lastCuts=now;const pk=findPeaks(3);
+let lastCuts=0;function updSide(now){if(now-lastCuts<120)return;lastCuts=now;const pk=findPeaks(P.key?1:3);
  $('#cutlist').innerHTML=pk.length?pk.map(p=>`<div class="cut"><span class="n">${noteName(p.f)}</span><span class="f">${p.f<1000?p.f.toFixed(0):(p.f/1000).toFixed(p.f<10000?2:1)+'k'}</span><span class="b"><i style="width:${Math.min(100,p.r/18*100).toFixed(0)}%"></i></span><span class="d">-${p.r.toFixed(1)}</span><span class="q">${p.q.toFixed(1)}</span></div>`).join(''):'<div class="empty">No cuts right now</div>';
  $('#dsnow').textContent=P.dsAmt>0?(dsLive>0.1?'-'+dsLive.toFixed(1)+' dB':'listening'):'off';}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
@@ -702,9 +705,9 @@ function drawWaterfall(c){const n=hist.length,cxm=(PL+W-PR)/2,base=PB,depth=(PB-
   c.fillStyle='rgba(5,6,13,0.92)';c.fill();
   const a=1-d*0.85,col=d<0.15?`rgba(255,61,154,${a})`:d<0.5?`rgba(205,146,254,${a})`:`rgba(108,201,245,${a})`;c.strokeStyle=col;c.lineWidth=d<0.05?2.2:1.2;
   if(d<0.05&&S.vis){c.shadowColor=CSSV.hot;c.shadowBlur=14;}c.stroke();c.shadowBlur=0;}
- c.fillStyle=CSSV.lav;c.textAlign='left';c.fillText('back = 1.5 s ago',PL+4,PT+50);c.fillStyle=CSSV.hot;c.fillText('front = now · height = cut, up to 18 dB',PL+4,PT+66);}
+ c.fillStyle=CSSV.lav;c.textAlign='left';c.fillText('back = '+(HMAX*rowSec()).toFixed(1)+' s ago',PL+4,PT+50);c.fillStyle=CSSV.hot;c.fillText('front = now · height = cut, up to 18 dB',PL+4,PT+66);}
 function drawHeat(c){c.imageSmoothingEnabled=true;c.drawImage(hc,0,0,hc.width,hc.height,PL,PT,W-PL-PR,PB-PT);c.strokeStyle='rgba(205,146,254,0.4)';c.strokeRect(PL+0.5,PT+0.5,W-PL-PR-1,PB-PT-1);
- c.font="600 12px 'Barlow Condensed',sans-serif";c.fillStyle=CSSV.lav;c.textAlign='left';c.fillText('now',PL+6,PT+14);c.fillText('8 s ago',PL+6,PB-6);
+ c.font="600 12px 'Barlow Condensed',sans-serif";c.fillStyle=CSSV.lav;c.textAlign='left';c.fillText('now',PL+6,PT+14);c.fillText((240*rowSec()).toFixed(0)+' s ago',PL+6,PB-6);
  const lg=c.createLinearGradient(W-PR-150,0,W-PR-10,0);[[0,'#5a14aa'],[0.4,'#FF1383'],[0.75,'#FFA600'],[1,'#FFF0C8']].forEach(s=>lg.addColorStop(s[0],s[1]));c.fillStyle=lg;c.fillRect(W-PR-150,PT+6,140,8);
  c.fillStyle=CSSV.hot;c.textAlign='right';c.fillText('cut 2 → 14 dB',W-PR-10,PT+28);}
 
@@ -725,7 +728,7 @@ function drawMeters(){const c=mx,w=mcv.width/dpr,h=mcv.height/dpr;c.setTransform
  const zc=v=>v>=0?'#FF1383':v>=-12?'#CD92FE':'#6CC9F5';c.font="700 11px 'JetBrains Mono',monospace";
  const f1=v=>v<-99?'-inf':v.toFixed(1);c.fillStyle=zc(mt.pkI);c.fillText(f1(mt.pkI),20,bot+16);c.fillStyle=zc(mt.pkO);c.fillText(f1(mt.pkO),w-14,bot+16);
  c.fillStyle='#FF7BB1';c.fillText('-'+mt.grA.toFixed(1),68,bot+16);c.fillStyle='#FFD100';c.fillText('max -'+mt.grM.toFixed(1),68,bot+32);
- c.fillStyle=P.autoGain?'#02EBBA':'#6b6890';c.fillText(P.autoGain?'auto '+(mkLive<0?'':'+')+mkLive.toFixed(1)+' dB':'auto gain off',w/2,bot+48);
+ c.fillStyle=P.autoGain&&!P.key?'#02EBBA':'#6b6890';c.fillText(P.autoGain&&P.key?'auto rests (key)':P.autoGain?'auto '+(mkLive<0?'':'+')+mkLive.toFixed(1)+' dB':'auto gain off',w/2,bot+48);
  c.font="600 11px 'Barlow Condensed',sans-serif";c.fillStyle=CSSV.lav;c.fillText('peak dB · click to reset',w/2,bot+66);}
 mcv.addEventListener('click',()=>{mt.pkI=mt.pkO=-120;mt.clipI=mt.clipO=0;});
 $('#meters').dataset.tip='In and out peak meters with dB scale (blue safe, purple near 0 dB, pink clip), and the GR meter in the middle: average cut (pink bar) and largest cut (yellow line). Under it: how much Auto gain adds back. Click to reset peaks.';

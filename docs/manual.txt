@@ -1,0 +1,52 @@
+# What it is
+
+Softer Paws finds harsh, ringing frequencies while the music plays and turns them down only while they ring. The sound gets softer and smoother without losing its character.
+
+It is free and open source, made by Studio 87. It collects nothing and works fully offline. There is no AI in it.
+
+# Quick start
+
+- Put it on a harsh lead, a vocal, hats, a bus or a full mix, and play. Start with a preset that fits.
+- Raise Depth until the harshness calms down. 3 to 8 sounds natural, above 10 is strong.
+- Press Delta to hear only what is removed. It should sound like the harsh part, not like the music. If you hear the music, turn Depth down or Detail up.
+- Press Bypass to compare. Auto gain keeps the loudness, so you judge the tone and not the level.
+
+# Main controls
+
+- Mode: Soft follows the sound's own level and is the most transparent. Hard has a fixed threshold and works harder on loud peaks.
+- Detail: high makes narrow cuts for whistles and ringing. Low makes broad cuts for build-ups like mud.
+- Attack: slower lets the start of a sound through. Release: slower is smoother.
+- Steady: how still the cuts hold. High keeps them in place, so a melody does not go up and down in level or tone. Best for synths, basses and mixes. Low follows every moment, better for vocals.
+- Max cut: the deepest cut allowed. Mix: blend with the untouched sound. In and Out: levels before and after.
+
+# Nodes
+
+Up to 8 nodes tell it where to work. They never change the sound by themselves: up means work harder there, down means leave it alone. Low cut, High cut, Band pass and Notch decide where it may work at all. Drag them on the display, turn the mouse wheel for the width, double click to add or remove, Alt click to turn one off.
+
+# Advanced
+
+- Tilt: different Detail, Attack and Release for lows and highs.
+- Stereo: Linked keeps the stereo image. Unlinked works on left and right alone. Mid/Side works on the middle and the sides, with their own amounts.
+- De-ess: turns down S, T and SH sounds. Set Freq where the esses start, or drag the S handle.
+- Resolution: Normal delays the sound by about 43 ms, Low lat by 11 ms, Hi res by 85 ms (at 48 kHz). Your DAW moves the other tracks to match. Low lat is less exact in the bass.
+
+# Sidechain (key input)
+
+Set Key input to External and send another track to the plugin's key input in your DAW. Softer Paws then turns your sound down only at the frequencies where that track is busy: a kick ducks a bass, or a vocal makes room in a lead. Gain, Low cut and High cut shape what it listens to. Listen to key lets you hear it. Auto gain rests in this mode.
+
+# The display
+
+- Spectrum: mint is the input, sky is the output, pink is the cut with its scale on the right. The labels show note, frequency, cut and width of the strongest cuts.
+- Waterfall: the last two seconds of cuts in 3D. Heat: about ten seconds of cuts, bright is deep.
+- Freeze holds the cut as it is now.
+
+# Good to know
+
+- The cuts have no phase shift, and Bypass and Mix 0 give back the untouched sound, only later by the delay shown under Resolution.
+- Measured on a test melody with the preset Harsh Lead Tamer: the notes keep their loudness within about 0.1 dB of the original. A melody itself can go up and down in level; press Bypass to check that it is in the sound and not from the plugin.
+- A kick drum alone with the Default preset comes out about 2 dB louder with Auto gain on. Use Kick Ring Control for kicks, or turn Auto gain off.
+- When a sound has almost only bass, start with Mud Clean or Kick Ring Control. They limit the cut so the bass keeps its body.
+
+# Presets
+
+Factory presets are starting points. Save makes your own copy. Your presets are small files in the folder Studio 87/Softer Paws/presets of your settings folder. The version number is at the bottom left of the window.

@@ -1,0 +1,337 @@
+[
+  {
+    "n": 1,
+    "name": "Previous preset",
+    "tip": "Previous preset"
+  },
+  {
+    "n": 2,
+    "name": "Preset list",
+    "tip": "Click to open the preset list."
+  },
+  {
+    "n": 3,
+    "name": "Next preset",
+    "tip": "Next preset"
+  },
+  {
+    "n": 4,
+    "name": "Save",
+    "tip": "Save your settings as a preset. You choose whether to overwrite or save as new."
+  },
+  {
+    "n": 5,
+    "name": "Guide",
+    "tip": "Shows the controls and shortcuts."
+  },
+  {
+    "n": 6,
+    "name": "Settings",
+    "tip": "Info bubbles, colour scheme and drawing speed."
+  },
+  {
+    "n": 7,
+    "name": "About & Support",
+    "tip": "Version, licence, updates and support."
+  },
+  {
+    "n": 8,
+    "name": "Window size",
+    "tip": "Window size: 75, 100, 125, 150, 200 %. Drag the lower right corner for any size. Double click a wood side for 100 %."
+  },
+  {
+    "n": 9,
+    "name": "Rename",
+    "tip": "Rename your preset."
+  },
+  {
+    "n": 10,
+    "name": "Delete",
+    "tip": "Delete your own preset. Factory presets cannot be deleted."
+  },
+  {
+    "n": 11,
+    "name": "Export",
+    "tip": "Show this preset as text you can copy and share."
+  },
+  {
+    "n": 12,
+    "name": "Import",
+    "tip": "Load a preset from copied text."
+  },
+  {
+    "n": 13,
+    "name": "Display",
+    "tip": "Drag a node to move it, wheel changes its width, double click adds or removes a node, Alt click turns it off. The lilac S handle sets where de-essing starts."
+  },
+  {
+    "n": 14,
+    "name": "Spectrum",
+    "tip": "Spectrum: input (mint), output (sky), cuts (pink), your sensitivity curve and the de-ess band (lilac)."
+  },
+  {
+    "n": 15,
+    "name": "Waterfall",
+    "tip": "Waterfall: the last two seconds of cuts in 3D, newest in front."
+  },
+  {
+    "n": 16,
+    "name": "Heat",
+    "tip": "Heat: time runs down, frequency across. Bright spots are where Softer Paws works hardest."
+  },
+  {
+    "n": 17,
+    "name": "Show input",
+    "tip": "Show the input spectrum."
+  },
+  {
+    "n": 18,
+    "name": "Show output",
+    "tip": "Show the output spectrum."
+  },
+  {
+    "n": 19,
+    "name": "Peaks",
+    "tip": "Label the three strongest cuts with note, frequency, cut in dB and width (Q, measured where the cut falls to half)."
+  },
+  {
+    "n": 20,
+    "name": "Freeze",
+    "tip": "Freeze: holds the cut curve as it is now, so you can hear and see one moment. Shortcut F."
+  },
+  {
+    "n": 21,
+    "name": "Node 1",
+    "tip": "Node 1: Low cut at 120 Hz. Click to edit it."
+  },
+  {
+    "n": 22,
+    "name": "Node 2",
+    "tip": "Node 2: Bell at 400 Hz. Click to edit it."
+  },
+  {
+    "n": 23,
+    "name": "Node 3",
+    "tip": "Node 3: Bell at 1.5 kHz. Click to edit it."
+  },
+  {
+    "n": 24,
+    "name": "Node 4",
+    "tip": "Node 4: Bell at 4 kHz. Click to edit it."
+  },
+  {
+    "n": 25,
+    "name": "Node 5",
+    "tip": "Node 5: Bell at 8 kHz. Click to edit it."
+  },
+  {
+    "n": 26,
+    "name": "Node 6",
+    "tip": "Node 6: High shelf at 12 kHz. Click to edit it."
+  },
+  {
+    "n": 27,
+    "name": "Add node",
+    "tip": "Add a node (up to 8). Double click an empty spot on the display also adds one."
+  },
+  {
+    "n": 28,
+    "name": "Remove node",
+    "tip": "Remove the selected node. Double click a node on the display also removes it."
+  },
+  {
+    "n": 29,
+    "name": "Mode",
+    "tip": "Soft: adaptive threshold, the most transparent; it follows the sound's own level. Hard: fixed threshold, stronger on loud peaks, good for aggressive control and sidechain style ducking."
+  },
+  {
+    "n": 30,
+    "name": "Mode Soft",
+    "tip": "Soft: adaptive threshold, the most transparent; it follows the sound's own level. Hard: fixed threshold, stronger on loud peaks, good for aggressive control and sidechain style ducking."
+  },
+  {
+    "n": 31,
+    "name": "Mode Hard",
+    "tip": "Soft: adaptive threshold, the most transparent; it follows the sound's own level. Hard: fixed threshold, stronger on loud peaks, good for aggressive control and sidechain style ducking."
+  },
+  {
+    "n": 32,
+    "name": "Depth",
+    "tip": "How hard resonances are pushed down. 3 to 8 sounds natural, above 10 is strong. Shift drag for fine steps, double click for default."
+  },
+  {
+    "n": 33,
+    "name": "Detail",
+    "tip": "Sharpness and selectivity in one knob. Low: broad, smooth reduction of wide build-ups. High: narrow, precise cuts that only catch sharp peaks."
+  },
+  {
+    "n": 34,
+    "name": "Attack",
+    "tip": "How fast reduction starts. Slower attack lets transients through and only calms the ringing after them."
+  },
+  {
+    "n": 35,
+    "name": "Release",
+    "tip": "How fast reduction lets go. Slow release turns Softer Paws into a smooth tonal balancer."
+  },
+  {
+    "n": 36,
+    "name": "Steady",
+    "tip": "How still the cuts hold. High: they settle on the ringing of the sound and stay there, so nothing wobbles with the notes. Best for synths, basses and mixes. Low: they follow every moment with Attack and Release. Better for vocals and one-off rings."
+  },
+  {
+    "n": 37,
+    "name": "Max cut",
+    "tip": "Largest cut allowed on any frequency. Lets you push Depth harder without digging holes in the sound."
+  },
+  {
+    "n": 38,
+    "name": "Mix",
+    "tip": "Blend of processed and untouched sound. Both paths stay time aligned, so there is no comb filtering."
+  },
+  {
+    "n": 39,
+    "name": "In",
+    "tip": "Input gain before detection. In Hard mode more input means more reduction."
+  },
+  {
+    "n": 40,
+    "name": "Out",
+    "tip": "Output trim after processing, to level match for fair A/B."
+  },
+  {
+    "n": 41,
+    "name": "Detail tilt",
+    "tip": "Detail tilt. Plus: sharper detection in the highs and broader in the lows. Minus: the other way round."
+  },
+  {
+    "n": 42,
+    "name": "Attack tilt",
+    "tip": "Attack tilt. Plus: faster attack in the highs, slower in the lows. Keeps low transients while catching fast high peaks."
+  },
+  {
+    "n": 43,
+    "name": "Release tilt",
+    "tip": "Release tilt. Plus: faster release in the highs, slower in the lows."
+  },
+  {
+    "n": 44,
+    "name": "De-ess",
+    "tip": "De-ess amount: the most the esses (S, T, SH sounds) are turned down. It only acts when the band above Freq gets as loud as the body of the sound below it, so vowels stay untouched. 0 = off."
+  },
+  {
+    "n": 45,
+    "name": "De-ess freq",
+    "tip": "De-ess frequency: where the ess band starts. Around 5 to 7 kHz for most voices, lower for deep voices. You can also drag the S handle on the display."
+  },
+  {
+    "n": 46,
+    "name": "Auto gain",
+    "tip": "Auto gain: keeps the processed sound about as loud as the input, up to 6 dB. It keeps every note as loud as it was, so you judge the tone, not the level. Rests while Key input is External, so it never fights the ducking. Shortcut A."
+  },
+  {
+    "n": 47,
+    "name": "Delta",
+    "tip": "Delta: hear only what Softer Paws removes. It should sound like the harsh part, not the music. Shortcut D."
+  },
+  {
+    "n": 48,
+    "name": "Bypass",
+    "tip": "Bypass: compare with the untouched sound at the same latency. Shortcut B."
+  },
+  {
+    "n": 49,
+    "name": "Advanced",
+    "tip": "Show or hide the side panel with the advanced controls."
+  },
+  {
+    "n": 50,
+    "name": "Stereo",
+    "tip": "Linked: one detector for both sides, keeps the stereo image. Unlinked: left and right work on their own. Mid/Side: middle and sides work on their own, with their own amounts."
+  },
+  {
+    "n": 51,
+    "name": "Stereo Linked",
+    "tip": "Linked: one detector for both sides, keeps the stereo image. Unlinked: left and right work on their own. Mid/Side: middle and sides work on their own, with their own amounts."
+  },
+  {
+    "n": 52,
+    "name": "Stereo Unlinked",
+    "tip": "Linked: one detector for both sides, keeps the stereo image. Unlinked: left and right work on their own. Mid/Side: middle and sides work on their own, with their own amounts."
+  },
+  {
+    "n": 53,
+    "name": "Stereo Mid/Side",
+    "tip": "Linked: one detector for both sides, keeps the stereo image. Unlinked: left and right work on their own. Mid/Side: middle and sides work on their own, with their own amounts."
+  },
+  {
+    "n": 54,
+    "name": "Key input",
+    "tip": "Internal: listens to its own input. External: listens to the key input (sidechain) and makes room for it, cutting only the frequencies where the key is busy."
+  },
+  {
+    "n": 55,
+    "name": "Key input Internal",
+    "tip": "Internal: listens to its own input. External: listens to the key input (sidechain) and makes room for it, cutting only the frequencies where the key is busy."
+  },
+  {
+    "n": 56,
+    "name": "Key input External",
+    "tip": "Internal: listens to its own input. External: listens to the key input (sidechain) and makes room for it, cutting only the frequencies where the key is busy."
+  },
+  {
+    "n": 57,
+    "name": "Resolution",
+    "tip": "Frequency resolution. Low lat: fast, less precise in the lows. Normal: balanced. Hi res: most precise, most latency. Your DAW moves the other tracks to match, so everything stays in time."
+  },
+  {
+    "n": 58,
+    "name": "Resolution Low lat",
+    "tip": "Frequency resolution. Low lat: fast, less precise in the lows. Normal: balanced. Hi res: most precise, most latency. Your DAW moves the other tracks to match, so everything stays in time."
+  },
+  {
+    "n": 59,
+    "name": "Resolution Normal",
+    "tip": "Frequency resolution. Low lat: fast, less precise in the lows. Normal: balanced. Hi res: most precise, most latency. Your DAW moves the other tracks to match, so everything stays in time."
+  },
+  {
+    "n": 60,
+    "name": "Resolution Hi res",
+    "tip": "Frequency resolution. Low lat: fast, less precise in the lows. Normal: balanced. Hi res: most precise, most latency. Your DAW moves the other tracks to match, so everything stays in time."
+  },
+  {
+    "n": 61,
+    "name": "Top cuts",
+    "tip": "Top cuts right now: note, frequency, how much is cut in dB, and the width of each cut (Q)."
+  },
+  {
+    "n": 62,
+    "name": "Meters",
+    "tip": "In and out peak meters with dB scale (blue safe, purple near 0 dB, pink clip), and the GR meter in the middle: average cut (pink bar) and largest cut (yellow line). Under it: how much Auto gain adds back. Click to reset peaks."
+  },
+  {
+    "n": 63,
+    "name": "Node shape",
+    "tip": "Node shape. Bell, shelves and Tilt raise or lower sensitivity. Low cut, High cut, Band pass and Notch decide where Softer Paws may work at all."
+  },
+  {
+    "n": 64,
+    "name": "Node Freq",
+    "tip": "Frequency of the selected node. Drag up or down, shift for fine."
+  },
+  {
+    "n": 65,
+    "name": "Node Sens",
+    "tip": "Sensitivity of the selected node. Up: work harder here. Down: leave this range alone."
+  },
+  {
+    "n": 66,
+    "name": "Node Q",
+    "tip": "Width of the selected node. Higher is narrower. Mouse wheel on a node does the same."
+  },
+  {
+    "n": 67,
+    "name": "Node on",
+    "tip": "Turn this node on or off. Alt click a node on the display does the same."
+  }
+]

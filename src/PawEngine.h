@@ -24,11 +24,13 @@ inline std::pair<double, double> curve(const std::array<Node, kNodes>& nodes, do
     double s = 0, m = 1; for (auto& n : nodes) { if (! n.used || ! n.on) continue; const double o = std::log2(f / n.f); auto sq = [](double v) { return v * v; }; switch (n.type) { case 0: s += n.g * std::exp(-.5 * sq(o * n.q / .7)); break; case 1: s += n.g / (1 + std::exp(o * 4 * n.q)); break; case 2: s += n.g / (1 + std::exp(-o * 4 * n.q)); break; case 3: m *= 1 / (1 + std::exp(-o * 6 * n.q)); break; case 4: m *= 1 / (1 + std::exp(o * 6 * n.q)); break; case 5: m *= std::exp(-.5 * sq(o * n.q / 1.2)); break; case 6: m *= 1 - std::exp(-.5 * sq(o * n.q / .35)); break; default: s += n.g * std::clamp(o / 5, -1., 1.); } } return { s, m };
 }
 struct Picture { std::array<float, kBands> in, out, cut, key; float avg, most, deEss, makeup; bool hasKey; };
+/** Pictures for the display: the audio side writes, the window reads. */
+struct Ring { static constexpr int n = 8; std::array<Picture, n> pics {}; std::atomic<long long> at { 0 }; };
 
 class Engine
 {
 public:
-    static constexpr int kPics = 8; std::array<Picture, kPics> pics {}; std::atomic<long long> picAt { 0 };
+    Ring own; Ring* ring = &own;
     static int sizeFor(int res, double sr) { const int base = res == 0 ? 512 : res == 2 ? 4096 : 2048; return sr > 128000 ? base * 4 : sr > 64000 ? base * 2 : base; }
     int latency() const { return N; }
     void prepare(double rate, const Params& q)
@@ -41,12 +43,12 @@ public:
     /** Takes new settings at once. The size (res) only changes in prepare. */
     void set(const Params& q)
     {
-        const auto o = p; p = q; if (! (o.nodes == p.nodes)) updW(); if (o.attack != p.attack || o.release != p.release || o.tiltAttack != p.tiltAttack || o.tiltRelease != p.tiltRelease) updT(); if (o.detail != p.detail || o.tiltDetail != p.tiltDetail || o.mode != p.mode) updD(); if (o.dsFreq != p.dsFreq) updDS(); if (o.keyLo != p.keyLo || o.keyHi != p.keyHi) updK();
+        const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
     }
     /** key may be null. */
     void process(float* L, float* R, const float* key, int n)
     {
-        const bool ms = p.stereo == 2; const double gTo = std::pow(10., p.inGain / 20), oTo = std::pow(10., p.outTrim / 20), a = 1 - std::exp(-1 / (.01 * sr)); const float lTo = p.keyListen && p.key ? 1.f : 0.f;
+        const bool ms = p.stereo == 2; const double gTo = p.bypass ? 1. : std::pow(10., p.inGain / 20), oTo = p.bypass ? 1. : std::pow(10., p.outTrim / 20), a = 1 - std::exp(-1 / (.01 * sr)); const float lTo = p.keyListen && p.key && ! p.bypass ? 1.f : 0.f;
         for (int i = 0; i < n; ++i)
         {
             gi += (gTo - gi) * a; go += (oTo - go) * a; lis += (lTo - lis) * (float) a; if (std::abs(gTo - gi) < 1e-7) gi = gTo; if (std::abs(oTo - go) < 1e-7) go = oTo; if (std::abs(lTo - lis) < 1e-4f) lis = lTo; const double l = (std::isfinite(L[i]) ? L[i] : 0) * gi, r = (std::isfinite(R[i]) ? R[i] : 0) * gi, k = key && std::isfinite(key[i]) ? key[i] : 0; const size_t j = (size_t) (N - H + fill);
@@ -76,11 +78,12 @@ private:
     /** Keeps the cut still: small movements are averaged, loud moments count most, and between notes the cut waits instead of letting go. */
     void steady(int c)
     {
-        if (p.key == 1 || p.steady <= 0) { st[c] = red[c]; return; } const double hs = H / sr, fall = 12 * hs, D = 8 * p.steady / 100, nm = std::max(1., (.02 + 1.48 * std::pow(p.steady / 100, 2)) / hs); auto &r = red[c], &s = st[c], &q = cn[c], &pkk = pk[c]; const auto& v0 = ds[c];
+        if (p.key == 1 || p.steady <= 0 || p.depth <= 0) { st[c] = red[c]; return; } const double hs = H / sr, fall = 12 * hs, D = 8 * p.steady / 100, nm = std::max(1., (.02 + 1.48 * std::pow(p.steady / 100, 2)) / hs); auto &r = red[c], &s = st[c], &q = cn[c], &pkk = pk[c]; const auto& v0 = ds[c];
         for (size_t k = 1; k < (size_t) K; ++k) { const double v = v0[k]; pkk[k] = (float) std::max(v, pkk[k] - fall); if (v < pkk[k] - 24 || v < -100) continue; double o = s[k]; const double w = std::max(.02, p10(v - pkk[k])); q[k] = (float) std::min(nm, q[k] + w); o += (r[k] - o) * w / std::max(w, (double) q[k]); const double dd = r[k] - o; if (dd > D) o = r[k] - D; else if (dd < -D / 4) o = r[k] + D / 4; s[k] = (float) o; }
     }
     void frame()
     {
+        if (nW) updW(); if (nT) updT(); if (nD) updD(); if (nS) updDS(); if (nK) updK(); if (relearn) for (auto& c : cn) for (float& v : c) v = std::min(v, 6.f); nW = nT = nD = nS = nK = relearn = false;      // after a knob move the held cuts follow at once
         const size_t n = (size_t) N, k1 = (size_t) K; for (size_t i = 0; i < n; ++i) z[i] = { fifo[0][i] * (double) win[i], fifo[1][i] * (double) win[i] }; fft(); specL.resize(k1); specR.resize(k1); for (size_t k = 0; k < k1; ++k) { const auto a = z[k], b = std::conj(z[(n - k) % n]); specL[k] = (a + b) * .5; specR[k] = (a - b) * std::complex<double>(0, -.5); d[0][k] = (float) db(std::norm(specL[k]) * sc2 + 1e-14); d[1][k] = (float) db(std::norm(specR[k]) * sc2 + 1e-14); } for (int c = 0; c < 2; ++c) std::memmove(fifo[c].data(), fifo[c].data() + H, sizeof(float) * (n - (size_t) H));
         const bool ext = p.key == 1; if (ext) { for (size_t i = 0; i < n; ++i) z[i] = kfifo[i] * (double) win[i]; fft(); for (size_t k = 0; k < k1; ++k) kd[k] = (float) (db(std::norm(z[k]) * sc2 + 1e-14)) + (float) p.keyGain + kfw[k]; } std::memmove(kfifo.data(), kfifo.data() + H, sizeof(float) * (n - (size_t) H));
         const Buf* A = &kd; bool two = false; if (! ext) { if (p.stereo == 0) { for (size_t k = 0; k < k1; ++k) dl[k] = (float) db(.5 * (std::norm(specL[k]) + std::norm(specR[k])) * sc2 + 1e-14); A = &dl; } else { A = &d[0]; two = true; } } if (! p.freeze) { detect(*A, 0); steady(0); if (two) { detect(d[1], 1); steady(1); } else { red[1] = red[0]; st[1] = st[0]; } }
@@ -91,7 +94,7 @@ private:
             const double amt = p.stereo == 2 ? (c ? p.sideAmt : p.midAmt) / 100 : 1; const auto& S = c ? specR : specL; pre[0] = 0; for (size_t k = 0; k < k1; ++k) pre[k + 1] = pre[k] + st[c][k];
             for (int k = 0; k < K; ++k) { const size_t i = (size_t) k; const int h = std::max(1, rnd(k * .03)), a = std::max(0, k - h), b = std::min(K - 1, k + h); const double gr = (pre[(size_t) b + 1] - pre[(size_t) a]) / (b - a + 1) * amt + dsS * dsw[i], g = std::exp(-gr * .1151292546), gm = p.bypass ? 1 : p.delta ? mix * (1 - g) : 1 - mix + mix * g; gf[c][i] = (float) gm; const double pw = std::norm(S[i]), P = pw * kwt[i]; Ein += P; Eo += P * gm * gm; ge += (pw * sc2 + 1e-14) * gr; pe += pw * sc2 + 1e-14; gmax = std::max(gmax, gr); }
         }
-        if (p.autoGain && ! p.bypass && ! p.delta) { const double lv = db(Ein * sc2 + 1e-30), hs = H / sr; lvPk = std::max(lv, lvPk - 12 * hs); if (lv > -75 && lv > lvPk - 20) { const double a = 1 - std::exp(-hs / .05); eI += (Ein - eI) * a; eO += (Eo - eO) * a; const double t = std::clamp(db(eI / (eO + 1e-30)), -3., 6.); mkDb += (t - mkDb) * (1 - std::exp(-hs / .02)); } } else mkDb += (0 - mkDb) * (1 - mkC);
+        if (p.autoGain && ! p.bypass && ! p.delta && p.key != 1) { const double lv = db(Ein * sc2 + 1e-30), hs = H / sr; lvPk = std::max(lv, lvPk - 12 * hs); if (lv > -75 && lv > lvPk - 20) { const double a = 1 - std::exp(-hs / .05); eI += (Ein - eI) * a; eO += (Eo - eO) * a; const double t = std::clamp(db(eI / (eO + 1e-30)), -3., 6.); mkDb += (t - mkDb) * (1 - std::exp(-hs / .02)); } } else mkDb += (0 - mkDb) * (1 - mkC);
         const double mk = p10(mkDb / 2); for (size_t k = 0; k < k1; ++k) { gf[0][k] = (float) (gf[0][k] * mk); gf[1][k] = (float) (gf[1][k] * mk); } picture((ge / std::max(1e-12, pe)), gmax);
         // both channels back in one transform: conj in, conj out gives the inverse
         for (size_t k = 0; k < k1; ++k) { const auto l = specL[k] * (double) gf[0][k], r = specR[k] * (double) gf[1][k]; const std::complex<double> ir(-r.imag(), r.real()); z[k] = std::conj(l + ir); if (k > 0 && k < k1 - 1) { const auto lc = std::conj(l), rc = std::conj(r); z[n - k] = std::conj(lc + std::complex<double>(-rc.imag(), rc.real())); } } fft();
@@ -101,9 +104,9 @@ private:
     void picture(double g, double gm)
     {
         avg = std::max(avg, g); most = std::max(most, gm); since += H; if (since < sr / 30) return; since = 0; const bool ms = p.stereo == 2; const double am = ms ? p.midAmt / 100 : 1, as = ms ? p.sideAmt / 100 : 1; auto &I = tm, &O = T2, &C = E; for (size_t k = 0; k < (size_t) K; ++k) { const double oa = d[0][k] + 2 * db(gf[0][k] + 1e-9), ob = d[1][k] + 2 * db(gf[1][k] + 1e-9); I[k] = ms ? d[0][k] : std::max(d[0][k], d[1][k]); O[k] = (float) (ms ? oa : std::max(oa, ob)); C[k] = (float) (std::max(st[0][k] * am, st[1][k] * as) + dsS * dsw[k]); }
-        const auto at = picAt.load(); auto& q = pics[(size_t) (at % kPics)]; q.hasKey = p.key == 1; for (int b = 0; b < kBands; ++b) { const size_t i = (size_t) b; q.in[i] = band(I, b); q.out[i] = band(O, b); q.cut[i] = p.bypass ? 0 : band(C, b); q.key[i] = q.hasKey ? band(kd, b) : -120; } q.avg = p.bypass ? 0 : (float) avg; q.most = p.bypass ? 0 : (float) most; q.deEss = (float) dsS; q.makeup = (float) mkDb; avg = most = 0; picAt = at + 1;
+        const auto at = ring->at.load(); auto& q = ring->pics[(size_t) (at % Ring::n)]; q.hasKey = p.key == 1; for (int b = 0; b < kBands; ++b) { const size_t i = (size_t) b; q.in[i] = band(I, b); q.out[i] = band(O, b); q.cut[i] = p.bypass ? 0 : band(C, b); q.key[i] = q.hasKey ? band(kd, b) : -120; } q.avg = p.bypass ? 0 : (float) avg; q.most = p.bypass ? 0 : (float) most; q.deEss = (float) dsS; q.makeup = (float) mkDb; avg = most = 0; ring->at = at + 1;
     }
-    Params p; double sr = 48000, sc = 1, sc2 = 1, su = 0, sd = 0, mkC = 0, dsR = 0, mkDb = 0, dsS = 0, eI = 0, eO = 0, lvPk = -140, gi = 1, go = 1, avg = 0, most = 0; float lis = 0; int N = 2048, H = 512, K = 1025, fill = 0, ringAt = 0, kLo = 1, kS = 2, kHi = 3, since = 0, levels = 1;
+    bool nW = false, nT = false, nD = false, nS = false, nK = false, relearn = false; Params p; double sr = 48000, sc = 1, sc2 = 1, su = 0, sd = 0, mkC = 0, dsR = 0, mkDb = 0, dsS = 0, eI = 0, eO = 0, lvPk = -140, gi = 1, go = 1, avg = 0, most = 0; float lis = 0; int N = 2048, H = 512, K = 1025, fill = 0, ringAt = 0, kLo = 1, kS = 2, kHi = 3, since = 0, levels = 1;
     Buf win, fifo[2], acc[2], outQ[2], d[2], red[2], st[2], cn[2], pk[2], ds[2], gf[2], kfifo, keyRing, kd, dl, kfw, wt, aA, aR, oct, E, tm, T2, dsw, kwt, table; std::vector<int> hw, hwE, lg; std::vector<double> pre; std::vector<std::complex<double>> z, tw, specL, specR; double bLo[kBands] {}, bHi[kBands] {};
 };
 }
