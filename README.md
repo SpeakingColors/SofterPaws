@@ -6,7 +6,7 @@ Free and open source resonance suppressor for Linux, Windows and macOS (VST3 and
 
 <p align="center"><img src="docs/screenshot.png" width="900" alt="Softer Paws window"><br><sub>The real plugin window.</sub></p>
 
-**[Download the latest release](https://github.com/SpeakingColors/SofterPaws/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/SofterPaws-manual.pdf)
+**[Download the latest release](https://github.com/SpeakingColors/SofterPaws/releases)**. [Manual (PDF)](docs/SofterPaws-manual.pdf)
 
 ## What it does
 
