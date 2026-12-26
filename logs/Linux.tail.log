@@ -1,0 +1,400 @@
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:337:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:2:
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.h:10:182: note:   by ‘virtual void PawProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.h:10:88: note:   by ‘virtual void PawProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:115: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |                                                                                                                   ^
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:115: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |                                                                                                                   ^
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Editor.h:2,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:2:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:115: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |                                                                                                                   ^
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Views.cpp: In member function ‘virtual void Display::mouseDown(const juce::MouseEvent&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/Views.cpp:44:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |     if (feed.view != 0) return; if (dsHit(e.position)) { dragDs = true; q("dsFreq").beginChangeGesture(); return; } const int i = hit(e.position); if (i < 0) return; if (onSelect) onSelect(i);
+      |     ^~
+/home/runner/work/SofterPaws/SofterPaws/src/Views.cpp:44:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |     if (feed.view != 0) return; if (dsHit(e.position)) { dragDs = true; q("dsFreq").beginChangeGesture(); return; } const int i = hit(e.position); if (i < 0) return; if (onSelect) onSelect(i);
+      |                                 ^~
+/home/runner/work/SofterPaws/SofterPaws/src/Views.cpp: In member function ‘virtual void Display::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/Views.cpp:51:124: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 | void Display::mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) { if (feed.view != 0 || w.deltaY == 0) return; const int i = hit(e.position); if (i < 0) return; if (onSelect) onSelect(i); auto& a = q(par::nid(i, "q")); a.beginChangeGesture(); put(par::nid(i, "q"), juce::jlimit(.2f, 8.f, (float) node(i).q * (w.deltaY > 0 ? 1.1f : 1 / 1.1f))); a.endChangeGesture(); }
+      |                                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp: In member function ‘void PawBody::put(const juce::String&, float)’:
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:37:119: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   37 | void PawBody::put(const String& id, float v) { auto& a = q(id); const float to = a.convertTo0to1(v); if (a.getValue() == to) return; a.beginChangeGesture(); a.setValueNotifyingHost(to); a.endChangeGesture(); }
+      |                                                                                                          ~~~~~~~~~~~~~^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp: In member function ‘void PawBody::layoutAll()’:
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:58:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   58 |     for (int i = 0; i < sp::kNodes; ++i) chips[i]->setBounds(84 + i * 28, 509, 26, 26); delB->setBounds(38 + lw - 39, 508, 30, 28); addB->setBounds(38 + lw - 75, 508, 30, 28); mode->setBounds(49, 596, 74, 70);
+      |     ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:58:89: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   58 |     for (int i = 0; i < sp::kNodes; ++i) chips[i]->setBounds(84 + i * 28, 509, 26, 26); delB->setBounds(38 + lw - 39, 508, 30, 28); addB->setBounds(38 + lw - 75, 508, 30, 28); mode->setBounds(49, 596, 74, 70);
+      |                                                                                         ^~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp: In member function ‘virtual bool PawBody::keyPressed(const juce::KeyPress&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:70:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   70 |     if (k.getModifiers().isCommandDown() || k.getModifiers().isCtrlDown()) return false; switch (juce::CharacterFunctions::toLowerCase(k.getTextCharacter())) { case 'a': flip("autoGain"); return true; case 'd': flip("delta"); return true; case 'b': flip("bypass"); return true; case 'f': flip("freeze"); return true; case '1': setView(0); return true; case '2': setView(1); return true; case '3': setView(2); return true; default: return false; }
+      |     ^~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:70:90: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   70 |     if (k.getModifiers().isCommandDown() || k.getModifiers().isCtrlDown()) return false; switch (juce::CharacterFunctions::toLowerCase(k.getTextCharacter())) { case 'a': flip("autoGain"); return true; case 'd': flip("delta"); return true; case 'b': flip("bypass"); return true; case 'f': flip("freeze"); return true; case '1': setView(0); return true; case '2': setView(1); return true; case '3': setView(2); return true; default: return false; }
+      |                                                                                          ^~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp: In member function ‘virtual void PawBody::timerCallback()’:
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:80:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   80 |     for (int i = 0; i < 3; ++i) tog(views[i], feed.view == i); tog(tIn, disp->showIn); tog(tOut, disp->showOut); tog(tPk, disp->showPeaks); tog(tFrz, on("freeze")); tog(autoB, on("autoGain")); tog(deltaB, on("delta")); tog(bypB, on("bypass")); tog(listenB, on("keyListen"));
+      |     ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Editor.cpp:80:64: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   80 |     for (int i = 0; i < 3; ++i) tog(views[i], feed.view == i); tog(tIn, disp->showIn); tog(tOut, disp->showOut); tog(tPk, disp->showPeaks); tog(tFrz, on("freeze")); tog(autoB, on("autoGain")); tog(deltaB, on("delta")); tog(bypB, on("bypass")); tog(listenB, on("keyListen"));
+      |                                                                ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp: In constructor ‘PawProcessor::PawProcessor()’:
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
+      |     ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.cpp:53:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   53 |     for (auto& d : par::all()) raw.push_back(apvts.getRawParameterValue(d.id)); for (auto* s : kSwitches) raw.push_back(apvts.getRawParameterValue(s)); for (int i = 0; i < sp::kNodes; ++i) for (auto* w : { "used", "on", "type", "f", "g", "q" }) raw.push_back(apvts.getRawParameterValue(par::nid(i, w)));
+      |                                                                                 ^~~
+[ 42%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+[ 43%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+[ 45%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+[ 46%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+In file included from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: ‘#pragma message: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored’
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^~~~~~~~~~~~~~~~~~~~~
+[ 47%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 49%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 50%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 52%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 53%] Building C object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 54%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 56%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 57%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 59%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 60%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 61%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 63%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 64%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 66%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+[ 67%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 69%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[ 70%] Building CXX object CMakeFiles/SofterPaws.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[ 71%] Linking CXX static library "SofterPaws_artefacts/Release/libSofter Paws_SharedCode.a"
+[ 71%] Built target SofterPaws
+[ 73%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 74%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 77%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 77%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+<command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+<command-line>: note: this is the location of the previous definition
+[ 78%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 81%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 84%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 85%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 87%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 88%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 90%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 91%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 92%] Building CXX object CMakeFiles/SofterPaws_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 94%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 95%] Building CXX object CMakeFiles/SofterPaws_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Params.h:4,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:3,
+                 from /home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:3:
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h: In member function ‘bool sp::Node::operator==(const sp::Node&) const’:
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:15:189: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   15 | struct Node { bool used = false, on = true; int type = 0; double f = 1000, g = 0, q = 1; bool operator== (const Node& o) const { return used == o.used && on == o.on && type == o.type && f == o.f && g == o.g && q == o.q; } };
+      |                                                                                                                                                                                           ~~^~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:15:201: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   15 | struct Node { bool used = false, on = true; int type = 0; double f = 1000, g = 0, q = 1; bool operator== (const Node& o) const { return used == o.used && on == o.on && type == o.type && f == o.f && g == o.g && q == o.q; } };
+      |                                                                                                                                                                                                       ~~^~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:15:213: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   15 | struct Node { bool used = false, on = true; int type = 0; double f = 1000, g = 0, q = 1; bool operator== (const Node& o) const { return used == o.used && on == o.on && type == o.type && f == o.f && g == o.g && q == o.q; } };
+      |                                                                                                                                                                                                                   ~~^~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h: In member function ‘void sp::Engine::set(const sp::Params&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:83: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                          ~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                  ~~~~~~~~~~^~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:137: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                            ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:170: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                            ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:208: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                       ~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:236: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                               ~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:293: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                            ~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:335: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~^~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:358: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:382: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:460: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~^~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:46:482: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   46 |         const auto& o = p; nW = nW || ! (o.nodes == q.nodes); nT = nT || o.attack != q.attack || o.release != q.release || o.tiltAttack != q.tiltAttack || o.tiltRelease != q.tiltRelease; nD = nD || o.detail != q.detail || o.tiltDetail != q.tiltDetail || o.mode != q.mode; nS = nS || o.dsFreq != q.dsFreq; relearn = relearn || o.depth != q.depth || o.detail != q.detail || o.maxcut != q.maxcut || o.mode != q.mode || ! (o.nodes == q.nodes); nK = nK || o.keyLo != q.keyLo || o.keyHi != q.keyHi; p = q;      // worked out once per frame, however often the host changes things
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~^~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h: In member function ‘void sp::Engine::frame()’:
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:86:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   86 |         if (nW) updW(); if (nT) updT(); if (nD) updD(); if (nS) updDS(); if (nK) updK(); if (relearn) for (auto& c : cn) for (float& v : c) v = std::min(v, 6.f); nW = nT = nD = nS = nK = relearn = false;      // after a knob move the held cuts follow at once
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/PawEngine.h:86:25: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   86 |         if (nW) updW(); if (nT) updT(); if (nD) updD(); if (nS) updDS(); if (nK) updK(); if (relearn) for (auto& c : cn) for (float& v : c) v = std::min(v, 6.f); nW = nT = nD = nS = nK = relearn = false;      // after a knob move the held cuts follow at once
+      |                         ^~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘juce::Font kit::Btn::softFont() const’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:51:50: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 |     juce::Font softFont() const { return fSemi(h == 12 ? 15.f : h, 0); }
+      |                                                ~~^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:94:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   94 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:236:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:236:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:291:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  291 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:322:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:322:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:323:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:324:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:324:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:337:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Kit.h:337:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Processor.h:2:
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.h:10:182: note:   by ‘virtual void PawProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/SofterPaws/SofterPaws/src/Processor.h:10:88: note:   by ‘virtual void PawProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   10 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/src/Views.h:4,
+                 from /home/runner/work/SofterPaws/SofterPaws/src/Editor.h:2,
+                 from /home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:4:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:23:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   23 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 13; for (auto* b : { &prev, &next, &save, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:44:115: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |             if (logo) logo->drawWithin(g, { cheek + 14.f, 11.5f, 36, 32 }, juce::RectanglePlacement::centred, 1); g.setColour(L.ttl); g.setFont(fBold(23, .013f)); g.drawText(prod.name, cheek + 60, 5, 190, 28, juce::Justification::centredLeft, false); g.setColour(L.pre); g.setFont(fSemi(12.5f, .016f)); g.drawText(prod.sub, cheek + 60, 33, 200, 16, juce::Justification::centredLeft, false);
+      |                                                                                                                   ^
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/SofterPaws/SofterPaws/src/kit/Shell.h:47:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:5:
+/home/runner/work/SofterPaws/SofterPaws/tests/kit_tour.h: In lambda function:
+/home/runner/work/SofterPaws/SofterPaws/tests/kit_tour.h:13:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |             ^~
+/home/runner/work/SofterPaws/SofterPaws/tests/kit_tour.h:13:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |                                                                                      ^~~~
+/home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp: In member function ‘virtual void Run::timerCallback()’:
+/home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:34:136: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   34 |             const float f2 = get("n2f"); d.mouseDoubleClick(ev(d, d.nodeAt(0), d.nodeAt(0), 2)); check(body.nodes() == 6 && get("n1f") == f2, "double click removes the first node, the others move up");
+      |                                                                                                                             ~~~~~~~~~~~^~~~~
+/home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:43:13: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   43 |             for (auto& b : lay.inputBuses) b = juce::AudioChannelSet::stereo(); lay.outputBuses.getReference(0) = juce::AudioChannelSet::stereo(); p.setBusesLayout(lay); p.prepareToPlay(48000, 256);
+      |             ^~~
+/home/runner/work/SofterPaws/SofterPaws/tests/window_test.cpp:43:81: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   43 |             for (auto& b : lay.inputBuses) b = juce::AudioChannelSet::stereo(); lay.outputBuses.getReference(0) = juce::AudioChannelSet::stereo(); p.setBusesLayout(lay); p.prepareToPlay(48000, 256);
+      |                                                                                 ^~~
+[ 97%] Linking CXX executable "SofterPaws_artefacts/Release/Standalone/Softer Paws"
+[ 97%] Built target SofterPaws_Standalone
+[ 98%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 98%] Built target window_test
+[100%] Linking CXX shared module "SofterPaws_artefacts/Release/VST3/Softer Paws.vst3/Contents/x86_64-linux/Softer Paws.so"
+removing moduleinfo.json
+creating /home/runner/work/SofterPaws/SofterPaws/build/SofterPaws_artefacts/Release/VST3/Softer Paws.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target SofterPaws_VST3
+ok:   delay reported to the host: 2048 samples
+ok:   preset loads
+ok:   button Waterfall
+ok:   button Heat
+ok:   button Spectrum
+ok:   button Advanced
+ok:   button Advanced
+ok:   six nodes to start with
+ok:   button Add node
+ok:   a node is added
+ok:   dragged to 2951.03 Hz, 4.5 dB
+ok:   double click removes the first node, the others move up
+ok:   button Guide
+ok:   button Close
+ok:   button About & Support
+ok:   button Close
+ok:   button Settings
+ok:   button Close
+ok:   button Preset list
+ok:   Auto gain keeps the level: -0.89 dB
+ok:   button Bypass
+ok:   Bypass is the untouched sound, only later
+ok:   button Bypass
+ok:   Mix 0 is the untouched sound
+ok:   Depth 0 leaves the sound alone
+ok:   Resolution 0 reports 512 samples
+ok:   Resolution 2 reports 4096 samples
+ok:   Resolution 1 reports 2048 samples
+ok:   External key: silent key changes -0.00 dB, a loud one -0.68 dB
+ok:   Listen to key plays the key
+ok:   runs without a key input
+ok:   runs in mono
+ok:   mono sound comes out
+ok:   preset Default
+ok:   preset Vocal Silk
+ok:   preset Harsh Lead Tamer
+ok:   preset Supersaw Smooth
+ok:   preset Hat Shine Fix
+ok:   preset Mud Clean
+ok:   preset Kick Ring Control
+ok:   preset Master Gentle
+ok:   preset Sidechain Space
+ok:   preset Kick Ducks Bass
+ok:   preset Vocal Makes Room
+ok:   preset De-ess Vocal
+ok:   preset Resonance Isolate
+ok:   a change shows as changed
+ok:   own preset saved
+ok:   a saved project comes back the same
+ok:   import takes good text and refuses bad
+info: one full picture takes 21.9425 ms
+all passed
