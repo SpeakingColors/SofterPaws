@@ -16,7 +16,7 @@
 -- Exporting juceaide
 -- Testing juceaide
 -- Finished setting up juceaide
--- Configuring done (110.4s)
+-- Configuring done (153.8s)
 -- Generating done (0.2s)
 CMake Warning (unused-cli):
   Manually-specified variables were not used by the project:
@@ -31,8 +31,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   1>Checking Build System
   Generating SofterPaws_artefacts/JuceLibraryCode/SofterPaws_resources.rc
   Generating window_test_artefacts/JuceLibraryCode/window_test_resources.rc
-  Building VST3 manifest helper for SofterPaws
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
+  Building VST3 manifest helper for SofterPaws
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
   window_test_rc_lib.vcxproj -> D:\a\SofterPaws\SofterPaws\build\window_test_rc_lib.dir\Release\window_test_rc_lib.lib
   SofterPaws_rc_lib.vcxproj -> D:\a\SofterPaws\SofterPaws\build\SofterPaws_rc_lib.dir\Release\SofterPaws_rc_lib.lib
@@ -42,7 +42,7 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
   -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
-  -- Configuring done (1.8s)
+  -- Configuring done (2.4s)
   -- Generating done (0.0s)
   -- Build files have been written to: D:/a/SofterPaws/SofterPaws/build/vst3_helpers/SofterPaws
   MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
@@ -53,8 +53,8 @@ MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
     vst3_helper.vcxproj -> D:\a\SofterPaws\SofterPaws\build\vst3_helpers\SofterPaws\vst3_helper.exe
     Building Custom Rule D:/a/SofterPaws/SofterPaws/build/_deps/juce-src/extras/Build/CMake/juce_vst3_helper/CMakeLists.txt
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
-  Building Custom Rule D:/a/SofterPaws/SofterPaws/build/_deps/cat_ui-src/CMakeLists.txt
   Generating juce_binarydata_PawData/JuceLibraryCode/BinaryData1.cpp, juce_binarydata_PawData/JuceLibraryCode/BinaryData2.cpp, juce_binarydata_PawData/JuceLibraryCode/BinaryData3.cpp, juce_binarydata_PawData/JuceLibraryCode/BinaryData4.cpp, juce_binarydata_PawData/JuceLibraryCode/BinaryData5.cpp, juce_binarydata_PawData/JuceLibraryCode/BinaryData.h
+  Building Custom Rule D:/a/SofterPaws/SofterPaws/build/_deps/cat_ui-src/CMakeLists.txt
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
   CatLookAndFeel.cpp
   CatFrame.cpp
@@ -145,9 +145,9 @@ D:\a\SofterPaws\SofterPaws\build\_deps\juce-src\modules\juce_gui_basics\juce_gui
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
   Building Custom Rule D:/a/SofterPaws/SofterPaws/CMakeLists.txt
   window_test.cpp
-  engine_test.cpp
   juce_audio_plugin_client_AAX.cpp
   juce_audio_plugin_client_AAX_utils.cpp
+  engine_test.cpp
   juce_audio_plugin_client_ARA.cpp
   juce_audio_plugin_client_LV2.cpp
   juce_audio_plugin_client_Standalone.cpp
